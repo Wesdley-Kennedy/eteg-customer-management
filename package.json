@@ -1,0 +1,27 @@
+{
+  "name": "eteg",
+  "version": "1.0.0",
+  "description": "Aplicação full stack para gestão de clientes",
+  "scripts": {
+    "dev:api": "pnpm --dir apps/api run start:dev",
+    "dev:web": "pnpm --dir apps/web run dev",
+    "build": "pnpm run build:api && pnpm run build:web",
+    "build:api": "pnpm --dir apps/api run build",
+    "build:web": "pnpm --dir apps/web run build",
+    "test": "pnpm --dir apps/api run test --runInBand",
+    "test:e2e": "pnpm --dir apps/api run test:e2e --runInBand",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "keywords": [],
+  "author": "Wesdley Marques",
+  "license": "UNLICENSED",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.1.3",
+      "onFail": "download"
+    }
+  },
+  "type": "module"
+}

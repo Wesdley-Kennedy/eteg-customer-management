@@ -1,0 +1,31 @@
+# Dependencies and builds
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+pnpm-debug.log*
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+
+# Generated Prisma client
+apps/api/generated/
+
+# Local AI/editor metadata
+apps/api/.agents/
+apps/api/.claude/
+apps/api/.windsurf/
+apps/api/skills-lock.json
+
+# Unused asset left by the Vite starter
+apps/web/src/assets/hero.png

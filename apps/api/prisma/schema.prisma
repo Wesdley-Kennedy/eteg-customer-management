@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Color {
+  id        String     @id @default(uuid())
+  name      String     @unique
+  hex       String
+  active    Boolean    @default(true)
+
+  customers Customer[]
+}
+
+model Customer {
+  id           String   @id @default(uuid())
+  cpf          String   @unique
+  fullName     String
+  email        String
+  observations String?
+  createdAt    DateTime @default(now())
+
+  colorId String
+  color   Color @relation(fields: [colorId], references: [id])
+}
